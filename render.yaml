@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: twinetone-friends
+    runtime: docker
+    plan: starter
+    region: ohio
+    numInstances: 1
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
+    envVars:
+      - key: FRIENDS_PUBLIC_ORIGIN
+        value: https://friends.twinetone.com
+      - key: TWINTONE_APP_URL
+        value: https://app.twinetone.com
+      - key: FRIENDS_CHAT_MODEL
+        value: openai/gpt-oss-120b
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: PORT
+        value: "10000"
